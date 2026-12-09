@@ -1,0 +1,9 @@
+{
+  "case_manifest": "../data/dynamic/cases.json",
+  "checkpoint": "../runs/dfag_rl/best.pt",
+  "scheduler_seed": 42,
+  "device": "cuda",
+  "workers": 3,
+  "output_dir": "../results/dynamic",
+  "disruption_seed": 327673
+}

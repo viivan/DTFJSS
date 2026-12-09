@@ -1,0 +1,103 @@
+seed: 42
+run_name: dfag_rl
+output_dir: ../runs
+device: auto
+data:
+  online_generate: true
+  stratified_batch: true
+  validation_dir: null
+  online_rule:
+    chain_intervals:
+    - name: ultra_short
+      probability: 0.05
+      min: 2
+      max: 3
+    - name: short
+      probability: 0.6
+      min: 4
+      max: 6
+    - name: medium
+      probability: 0.25
+      min: 7
+      max: 10
+    - name: long
+      probability: 0.1
+      min: 15
+      max: 25
+    flexibility_intervals:
+    - name: near_rigid
+      probability: 0.3
+      min: 0.0
+      max: 0.12
+    - name: sparse
+      probability: 0.3
+      min: 0.12
+      max: 0.35
+    - name: moderate
+      probability: 0.25
+      min: 0.35
+      max: 0.65
+    - name: dense
+      probability: 0.1
+      min: 0.65
+      max: 0.95
+    - name: full
+      probability: 0.05
+      min: 1.0
+      max: 1.0
+    processing_scale_intervals:
+    - name: standard_scale
+      probability: 0.95
+      min: 1.0
+      max: 1.0
+    - name: wide_scale
+      probability: 0.05
+      min: 2.0
+      max: 10.0
+    processing_time_modes:
+      homogeneous: 0.3
+      correlated: 0.3
+      independent: 0.4
+    route_balance_probability: 0.75
+    machine_skew_probability: 0.15
+instance:
+  n_jobs: 10
+  n_machines: 5
+  ops_per_job_min: 4
+  ops_per_job_max: 6
+  compatible_ratio: 0.55
+  processing_time_min: 1
+  processing_time_max: 100
+model:
+  hidden_dim: 96
+  op_feature_dim: 3
+  machine_feature_dim: 2
+  action_feature_dim: 2
+  dropout: 0.0
+ppo:
+  episodes: 14000
+  episodes_per_update: 20
+  total_updates: 700
+  gamma: 1.0
+  gae_lambda: 0.95
+  clip_ratio: 0.18
+  entropy_coef: 0.006
+  value_coef: 0.5
+  q_aux_coef: 0.005
+  lr: 0.00012
+  lr_schedule: two_stage_cosine
+  min_lr: 5.0e-06
+  stage1_updates: 400
+  stage1_min_lr: 3.0e-05
+  restart_warmup_updates: 1
+  restart_peak_lr: 3.0e-05
+  final_min_lr: 5.0e-06
+  target_kl: 0.03
+  warmup_updates: 0
+  max_grad_norm: 1.0
+  update_epochs: 3
+  minibatch_size: 128
+  k_instance_reuse: 3
+  eval_interval: 400
+  eval_instances: 200
+  save_best: true
